@@ -77,8 +77,8 @@ export const siteConfig = {
    **/
   whatsapp: {
     numbers: [
-      { id: "sales-1", label: "Sales Executive 1", number: "+919315823468" },
-      { id: "sales-2", label: "Sales Executive 2", number: "+91 9871021104" },
+      { id: "sales-1", label: "Sales Executive 1", number: "919315823468" },
+      { id: "sales-2", label: "Sales Executive 2", number: "91 9871021104" },
     ],
     greeting: "Hi, I would like to know more about your chemicals.",
   },
