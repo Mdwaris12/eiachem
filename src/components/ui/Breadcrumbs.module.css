@@ -1,0 +1,61 @@
+.breadcrumbs {
+  font-size: var(--fs-sm);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.current {
+  display: inline-block;
+  max-width: 32ch;
+  overflow: hidden;
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tone for dark page heroes */
+.dark .link {
+  color: var(--color-on-dark-muted);
+}
+
+.dark .link:hover {
+  color: var(--color-aqua);
+}
+
+.dark .current {
+  color: var(--color-white);
+}
+
+.dark .separator {
+  color: rgb(255 255 255 / 0.3);
+}
+
+/* Tone for light backgrounds */
+.light .link {
+  color: var(--color-muted);
+}
+
+.light .link:hover {
+  color: var(--color-forest);
+}
+
+.light .current {
+  color: var(--color-ink);
+}
+
+.light .separator {
+  color: var(--color-border);
+}

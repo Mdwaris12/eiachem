@@ -1,0 +1,111 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+}
+
+.applications {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.applications li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  font-weight: var(--fw-medium);
+  color: var(--color-ink);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.applications svg {
+  flex-shrink: 0;
+  color: var(--color-forest);
+}
+
+.aside {
+  padding: var(--space-6);
+  background: var(--color-surface-alt) var(--pattern-hex-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.asideTitle {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-md);
+}
+
+.otherList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.otherList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-ink);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.otherList a:hover {
+  color: var(--color-forest);
+}
+
+.categories {
+  padding-block: var(--section-space);
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.categoryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.categoryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.categoryLink:hover {
+  color: var(--color-forest);
+  border-color: var(--color-aqua);
+}
+
+.categoryCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--space-12);
+    align-items: start;
+  }
+}

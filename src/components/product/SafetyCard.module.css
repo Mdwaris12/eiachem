@@ -1,0 +1,145 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.heading {
+  font-size: var(--fs-lg);
+}
+
+.signal {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-sm);
+}
+
+.danger {
+  color: var(--color-danger);
+  background: rgb(198 40 40 / 0.08);
+}
+
+.warning {
+  color: #8a6100;
+  background: rgb(217 154 0 / 0.12);
+}
+
+.hazards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.hazard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.pictogram {
+  width: 56px;
+  height: 56px;
+}
+
+/* Fallback GHS diamond when official pictograms are not installed */
+.diamond {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 8px;
+  background: var(--color-white);
+  border: 3px solid var(--color-danger);
+  transform: rotate(45deg);
+}
+
+.diamond span {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-ink);
+  transform: rotate(-45deg);
+}
+
+.hazardLabel {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--color-body);
+}
+
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.document {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-ink);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.document:hover {
+  color: var(--color-ink);
+  background: var(--color-aqua-100);
+  border-color: var(--color-aqua);
+}
+
+.documentIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--color-aqua-600);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+.documentText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.documentLabel {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.documentMeta {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.documentArrow {
+  color: var(--color-forest);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.document:hover .documentArrow {
+  transform: translateX(4px);
+}
+
+.note {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}

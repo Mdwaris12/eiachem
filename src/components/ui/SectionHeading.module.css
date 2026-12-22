@@ -1,0 +1,100 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  margin-bottom: var(--space-10);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 680px;
+}
+
+.center {
+  justify-content: center;
+  text-align: center;
+}
+
+.center .text {
+  align-items: center;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-aqua-600);
+}
+
+/* Atom with an orbiting electron, echoing the logo */
+.atom {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.atom::after {
+  --orbit-radius: 7px;
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-leaf);
+  border-radius: 50%;
+  animation: orbit 2s linear infinite;
+}
+
+.title {
+  font-size: var(--fs-3xl);
+}
+
+.description {
+  font-size: var(--fs-md);
+  color: var(--color-muted);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.action svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.action:hover svg {
+  transform: translateX(4px);
+}
+
+/* Dark backgrounds */
+.dark .eyebrow {
+  color: var(--color-aqua);
+}
+
+.dark .title {
+  color: var(--color-white);
+}
+
+.dark .description {
+  color: var(--color-on-dark-muted);
+}
+
+.dark .action {
+  color: var(--color-aqua);
+}

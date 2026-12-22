@@ -1,0 +1,123 @@
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.trigger:hover {
+  color: var(--color-forest);
+  background: var(--color-surface-alt);
+  border-color: var(--color-aqua);
+}
+
+/* Dialog sits near the top so suggestions have room below */
+.dialog {
+  width: min(720px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: 10vh auto auto;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+
+.dialog[open] {
+  animation: search-in 0.35s var(--ease-out) both;
+}
+
+.dialog::backdrop {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(96 192 168 / 0.25), transparent 60%),
+    rgb(14 31 23 / 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in 0.3s var(--ease-out) both;
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-aqua);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.08);
+  border-radius: 50%;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.keys {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-on-dark-muted);
+}
+
+.keys kbd {
+  min-width: 24px;
+  padding: 2px var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .keys {
+    display: flex;
+  }
+}
+
+@media (max-width: 639px) {
+  .dialog {
+    margin-top: var(--space-6);
+  }
+}

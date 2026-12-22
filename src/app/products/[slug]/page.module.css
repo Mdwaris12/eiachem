@@ -1,0 +1,114 @@
+.top {
+  padding-block: var(--space-6) var(--space-12);
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgb(96 192 168 / 0.08), transparent 70%),
+    var(--color-surface);
+}
+
+.breadcrumbs {
+  margin-bottom: var(--space-8);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+
+.brand {
+  align-self: flex-start;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-aqua-600);
+}
+
+.title {
+  font-size: var(--fs-3xl);
+}
+
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.identity div {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-aqua);
+  border-radius: var(--radius-sm);
+}
+
+.identity dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.identity dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  color: var(--color-ink);
+}
+
+.summary {
+  font-size: var(--fs-base);
+}
+
+/* Description and safety */
+.details {
+  padding-block: var(--section-space);
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+}
+
+.descriptionColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: var(--fs-2xl);
+}
+
+.description {
+  max-width: 72ch;
+}
+
+.related {
+  padding-block: var(--section-space);
+}
+
+.related .sectionTitle {
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .detailsGrid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .safetyColumn {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+}

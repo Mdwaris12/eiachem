@@ -1,0 +1,43 @@
+.track {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-toast);
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out) 0.15s;
+}
+
+.track[data-loading="true"] {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-aqua), var(--color-leaf));
+  box-shadow: 0 0 10px rgb(96 192 168 / 0.7);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Moves quickly at first, then slows down while waiting for the page */
+.track[data-loading="true"] .bar {
+  animation: progress-grow 8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+.track[data-loading="false"] .bar {
+  transform: scaleX(1);
+  transition: transform 0.2s var(--ease-out);
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}

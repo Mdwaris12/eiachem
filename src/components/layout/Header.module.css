@@ -1,0 +1,314 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-surface);
+  border-bottom: 1px solid transparent;
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.scrolled {
+  border-bottom-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--header-height);
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.brand:hover {
+  color: inherit;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  /* Crops the square corners of the JPEG logo */
+  border-radius: 50%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.brand:hover .logo {
+  transform: rotate(-12deg) scale(1.05);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.03em;
+  color: transparent;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.brandTagline {
+  font-size: 0.6875rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Desktop navigation */
+.nav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+/* Small atom dot under the active link */
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--color-aqua);
+  border-radius: 50%;
+  transform: translateX(-50%) scale(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--color-forest);
+  background: var(--color-surface-alt);
+}
+
+.navLink .chevron {
+  display: inline-block;
+  margin-left: 2px;
+  vertical-align: -2px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Products dropdown with WooCommerce categories */
+.hasDropdown {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  left: 50%;
+  z-index: var(--z-header);
+  width: 520px;
+  padding: var(--space-4);
+  background: var(--color-surface) var(--pattern-hex-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    visibility var(--dur-base);
+}
+
+/* Invisible bridge so the menu stays open while the pointer moves down */
+.dropdown::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-3) * -1 - 2px);
+  right: 0;
+  left: 0;
+  height: calc(var(--space-3) + 2px);
+}
+
+.hasDropdown:hover .dropdown,
+.hasDropdown:focus-within .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.hasDropdown:hover .chevron,
+.hasDropdown:focus-within .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdownList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.dropdownLink:hover {
+  color: var(--color-forest);
+  background: var(--color-surface-alt);
+}
+
+.dropdownAtom {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: var(--color-aqua);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgb(96 192 168 / 0.18);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.dropdownLink:hover .dropdownAtom {
+  transform: scale(1.3);
+}
+
+.dropdownName {
+  flex: 1;
+}
+
+.dropdownCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.dropdownAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-forest);
+  background: var(--color-leaf-100);
+  border-radius: var(--radius-md);
+}
+
+.dropdownAll:hover {
+  color: var(--color-forest-700);
+}
+
+.active {
+  color: var(--color-forest);
+}
+
+.active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.menuButton:hover {
+  color: var(--color-forest);
+  border-color: var(--color-aqua);
+}
+
+/* Small phones: tighter header so the logo and three buttons fit */
+@media (max-width: 479px) {
+  .inner {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brandName {
+    font-size: 1.2rem;
+  }
+
+  .brandTagline {
+    display: none;
+  }
+
+  .actions {
+    gap: var(--space-2);
+  }
+}
+
+@media (min-width: 1240px) {
+  .nav {
+    display: block;
+    margin-left: auto;
+  }
+
+  .actions {
+    margin-left: var(--space-2);
+  }
+
+  .menuButton {
+    display: none;
+  }
+}

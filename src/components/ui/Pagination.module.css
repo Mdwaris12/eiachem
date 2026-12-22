@@ -1,0 +1,77 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-12);
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.page,
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 42px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.page {
+  min-width: 42px;
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+}
+
+.step {
+  padding: 0 var(--space-4);
+}
+
+.page:hover,
+.step:hover {
+  color: var(--color-forest);
+  border-color: var(--color-aqua);
+}
+
+.active,
+.active:hover {
+  color: var(--color-white);
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+}
+
+.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.gap {
+  padding: 0 var(--space-1);
+  color: var(--color-muted);
+}
+
+.flip {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 520px) {
+  .step span {
+    display: none;
+  }
+}

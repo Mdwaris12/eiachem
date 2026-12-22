@@ -1,0 +1,5 @@
+.featured {
+  padding-block: var(--section-space);
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
+}

@@ -1,0 +1,129 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Sizes */
+.sm {
+  height: 36px;
+  padding: 0 var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.md {
+  height: 44px;
+  padding: 0 var(--space-6);
+  font-size: var(--fs-sm);
+}
+
+.lg {
+  height: 52px;
+  padding: 0 var(--space-8);
+  font-size: var(--fs-base);
+}
+
+.full {
+  width: 100%;
+}
+
+/* Primary: leaf green with a light sweep on hover */
+.primary {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  box-shadow: 0 6px 18px -8px rgb(132 180 36 / 0.7);
+}
+
+.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.primary:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary-hover);
+  box-shadow: 0 10px 24px -10px rgb(132 180 36 / 0.85);
+}
+
+.primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* Secondary: solid forest green */
+.secondary {
+  color: var(--color-white);
+  background: var(--color-forest);
+}
+
+.secondary:hover {
+  color: var(--color-white);
+  background: var(--color-forest-700);
+}
+
+/* Outline: for light backgrounds */
+.outline {
+  color: var(--color-forest);
+  background: transparent;
+  border-color: var(--color-forest);
+}
+
+.outline:hover {
+  color: var(--color-white);
+  background: var(--color-forest);
+}
+
+/* Outline light: for dark backgrounds */
+.outlineLight {
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.outlineLight:hover {
+  color: var(--color-aqua);
+  border-color: var(--color-aqua);
+}
+
+/* Ghost: text only */
+.ghost {
+  color: var(--color-forest);
+  background: transparent;
+}
+
+.ghost:hover {
+  color: var(--color-forest);
+  background: var(--color-leaf-100);
+}

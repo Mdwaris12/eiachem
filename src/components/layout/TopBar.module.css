@@ -1,0 +1,64 @@
+.topBar {
+  display: none;
+  font-size: var(--fs-xs);
+  color: var(--color-on-dark-muted);
+  background: var(--color-deep);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: var(--topbar-height);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  letter-spacing: 0.02em;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-aqua);
+  border-radius: 50%;
+  animation: pulse-ring 2.4s var(--ease-out) infinite;
+}
+
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.link,
+.hours {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-dark-muted);
+}
+
+.link:hover {
+  color: var(--color-aqua);
+}
+
+.hours {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .topBar {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hours {
+    display: inline-flex;
+  }
+}

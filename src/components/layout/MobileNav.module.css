@@ -1,0 +1,225 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  pointer-events: none;
+}
+
+.root[data-open="true"] {
+  pointer-events: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 31 23 / 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.root[data-open="true"] .overlay {
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 88vw);
+  overflow-y: auto;
+  background: var(--color-surface) var(--pattern-hex-light);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.root[data-open="true"] .panel {
+  transform: none;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panelTitle {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+}
+
+.closeButton:hover {
+  color: var(--color-forest);
+  background: var(--color-surface-alt);
+}
+
+.list {
+  padding: var(--space-4) var(--space-4) 0;
+  list-style: none;
+}
+
+/* Links slide in one after another when the menu opens */
+.list li {
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--item-index) * 40ms);
+}
+
+.root[data-open="true"] .list li {
+  opacity: 1;
+  transform: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+}
+
+.link:hover {
+  color: var(--color-forest);
+  background: var(--color-surface-alt);
+}
+
+.active {
+  color: var(--color-forest);
+  background: var(--color-leaf-100);
+}
+
+/* Products row with an expandable category list */
+.linkRow {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+}
+
+.rowLink {
+  flex: 1;
+  padding: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: inherit;
+}
+
+.linkRow:not(.active) .rowLink {
+  color: var(--color-ink);
+}
+
+.rowLink:hover {
+  color: var(--color-forest);
+}
+
+.expandButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+}
+
+.expandButton:hover {
+  background: var(--color-surface-alt);
+}
+
+.expandIcon {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.expanded {
+  transform: rotate(180deg);
+}
+
+/* Collapsible wrapper: animates from 0 to full height */
+.subWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-out);
+}
+
+.subWrapperOpen {
+  grid-template-rows: 1fr;
+}
+
+.subList {
+  min-height: 0;
+  margin-left: var(--space-4);
+  padding-left: var(--space-3);
+  overflow: hidden;
+  list-style: none;
+  border-left: 1px dashed var(--color-border);
+}
+
+.subLink {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-body);
+  border-radius: var(--radius-sm);
+}
+
+.subLink:hover {
+  color: var(--color-forest);
+  background: var(--color-surface-alt);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: auto;
+  padding: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-body);
+}
+
+.contacts a:hover {
+  color: var(--color-forest);
+}

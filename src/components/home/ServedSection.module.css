@@ -1,0 +1,85 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-space);
+  overflow: hidden;
+  background: var(--gradient-deep);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--pattern-hex);
+  opacity: 0.6;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.institution {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 64px;
+  padding: 0 var(--space-6) 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  color: var(--color-white);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-pill);
+}
+
+.institutionLogo {
+  width: auto;
+  height: 40px;
+  padding: 0 var(--space-3);
+  object-fit: contain;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-deep);
+  background: var(--gradient-molecule);
+  border-radius: 50%;
+}
+
+.industry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  color: var(--color-aqua);
+  border: 1px dashed rgb(96 192 168 / 0.4);
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.industry:hover {
+  color: var(--color-deep);
+  background: var(--color-aqua);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-leaf);
+  border-radius: 50%;
+}

@@ -1,0 +1,16 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  animation: fade-up 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--item-index) * 50ms);
+}
+
+.item > * {
+  flex: 1;
+}

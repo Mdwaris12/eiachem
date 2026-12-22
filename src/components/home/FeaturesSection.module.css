@@ -1,0 +1,68 @@
+.section {
+  padding-block: var(--section-space);
+  background: var(--color-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--color-aqua);
+  box-shadow: var(--shadow-md);
+}
+
+/* Hexagon icon badge, like an atom in the benzene ring */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 72px;
+  margin-bottom: var(--space-2);
+  color: var(--color-white);
+  background: var(--gradient-molecule);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.card:nth-child(even) .icon {
+  background: var(--gradient-brand);
+}
+
+.card:hover .icon {
+  transform: rotate(30deg) scale(1.05);
+}
+
+.card:hover .icon svg {
+  transform: rotate(-30deg);
+}
+
+.icon svg {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.title {
+  font-size: var(--fs-lg);
+}
+
+.text {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}

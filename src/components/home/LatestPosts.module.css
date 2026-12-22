@@ -1,0 +1,4 @@
+.section {
+  padding-block: var(--section-space);
+  background: var(--color-surface);
+}
