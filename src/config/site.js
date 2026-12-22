@@ -40,8 +40,8 @@ export const siteConfig = {
       { label: "Support", number: "+91 9871021104" },
     ],
     emails: [
-      { label: "Sales", address: "info@app.eiachem.com" },
-      { label: "Info", address: "info@app.eiachem.com" },
+      { label: "Sales", address: "info@eiachem.com" },
+      { label: "Info", address: "info@eiachem.com" },
     ],
     address: {
       street: "RZ-3290/37",
